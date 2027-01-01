@@ -1,0 +1,6 @@
+{
+  "name": "Disc Player",
+  "description": "Offline optical disc image, folder, and multimedia player supporting ISO 9660/Joliet/UDF, BIN/CUE Audio CD, VCD/SVCD, DVD-Video, and Blu-ray structures with Media3 playback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

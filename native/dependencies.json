@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "defaultAbis": ["arm64-v8a", "armeabi-v7a", "x86_64"],
+  "minAndroidApi": 24,
+  "nativeBuildFlag": "enableNativeBuild",
+  "components": [
+    {
+      "id": "media3",
+      "name": "AndroidX Media3",
+      "version": "1.11.1",
+      "repository": "https://github.com/androidx/media",
+      "license": "Apache-2.0",
+      "type": "maven",
+      "status": "integrated_and_compiled",
+      "purpose": "Primary playback engine (ExoPlayer, UI, Session, Common)"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg (Gauss)",
+      "version": "9.1",
+      "repository": "https://ffmpeg.org/releases/",
+      "license": "LGPL-2.1-or-later (GPL and nonfree disabled by default)",
+      "type": "native_source",
+      "status": "jni_bridge_ready_ndk_required",
+      "libraries": ["libavcodec", "libavformat", "libavutil", "libavfilter", "libswscale", "libswresample"],
+      "configureFlags": [
+        "--enable-shared",
+        "--disable-static",
+        "--disable-programs",
+        "--disable-doc",
+        "--disable-gpl",
+        "--disable-nonfree",
+        "--enable-avcodec",
+        "--enable-avformat",
+        "--enable-avutil",
+        "--enable-avfilter",
+        "--enable-swscale",
+        "--enable-swresample"
+      ],
+      "checksumVerification": "Verify upstream .asc / SHA-256 signature from https://ffmpeg.org/releases/ at CI fetch time"
+    },
+    {
+      "id": "libdvdread",
+      "name": "libdvdread",
+      "version": "7.1.1",
+      "repository": "https://code.videolan.org/videolan/libdvdread",
+      "license": "GPL-2.0-or-later",
+      "type": "native_source",
+      "status": "jni_bridge_ready_ndk_required",
+      "purpose": "DVD filesystem, IFO, and VOB structure reading (no CSS circumvention)"
+    },
+    {
+      "id": "libdvdnav",
+      "name": "libdvdnav",
+      "version": "7.0.0",
+      "repository": "https://code.videolan.org/videolan/libdvdnav",
+      "license": "GPL-2.0-or-later",
+      "type": "native_source",
+      "status": "jni_bridge_ready_ndk_required",
+      "purpose": "Genuine DVD interactive menu VM and title/chapter navigation"
+    },
+    {
+      "id": "libbluray",
+      "name": "libbluray",
+      "version": "1.5.0",
+      "repository": "https://code.videolan.org/videolan/libbluray",
+      "license": "LGPL-2.1-or-later",
+      "type": "native_source",
+      "status": "jni_bridge_ready_ndk_required",
+      "purpose": "Blu-ray BDMV/MPLS/CLPI playback & HDMV navigation (BD-J excluded; no AACS/BD+)"
+    },
+    {
+      "id": "libcdio",
+      "name": "GNU libcdio / libiso9660",
+      "version": "2.4.0",
+      "repository": "https://github.com/libcdio/libcdio-C",
+      "license": "GPL-3.0-or-later",
+      "type": "native_source",
+      "status": "jni_bridge_ready_ndk_required",
+      "purpose": "BIN/CUE, ISO-9660, Joliet, and TOC image access"
+    },
+    {
+      "id": "libudfread",
+      "name": "libudfread",
+      "version": "1.3.0",
+      "repository": "https://code.videolan.org/videolan/libudfread",
+      "license": "LGPL-2.1-or-later",
+      "type": "native_source",
+      "status": "jni_bridge_ready_ndk_required",
+      "purpose": "Seekable UDF filesystem reader for DVD and Blu-ray images"
+    },
+    {
+      "id": "libass",
+      "name": "libass",
+      "version": "0.17.5",
+      "repository": "https://github.com/libass/libass",
+      "license": "ISC",
+      "type": "native_source",
+      "status": "cmake_optional_ndk_required",
+      "purpose": "Optional ASS/SSA subtitle renderer (requires HarfBuzz + FreeType + FriBidi)"
+    }
+  ]
+}

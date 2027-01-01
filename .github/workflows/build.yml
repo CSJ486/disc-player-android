@@ -1,0 +1,89 @@
+name: Android Native & App Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  kotlin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Kotlin unit & Robolectric tests
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Build Debug APK (Media3 mode)
+        run: ./gradlew :app:assembleDebug
+
+      - name: Build Release APK (unsigned verification)
+        run: ./gradlew :app:assembleRelease
+
+  native-build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a, x86_64]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install build tools (CMake, Ninja, pkg-config, meson)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config meson yasm nasm curl xz-utils gnupg
+
+      - name: Set up Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-36 build-tools;36.0.0 cmake;3.22.1 ndk;27.2.12479018"
+
+      - name: Cache FFmpeg native build
+        uses: actions/cache@v4
+        with:
+          path: native/build/${{ matrix.abi }}
+          key: ffmpeg-9.1-${{ matrix.abi }}-${{ hashFiles('native/scripts/build_native_deps.sh') }}
+
+      - name: Build FFmpeg 9.1 "Gauss" from verified upstream source
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.2.12479018
+        run: |
+          chmod +x native/scripts/build_native_deps.sh
+          ./native/scripts/build_native_deps.sh "${{ matrix.abi }}"
+
+      - name: Build APK with JNI native bridge enabled
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.2.12479018
+          ENABLE_NATIVE_BUILD: "true"
+        run: ./gradlew :app:assembleDebug -PenableNativeBuild=true
+
+      - name: Verify packaged native .so libraries
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          unzip -l "$APK" | grep "lib/${{ matrix.abi }}/libdiscplayer_native.so"
+          unzip -l "$APK" | grep "lib/${{ matrix.abi }}/libavcodec.so"
+
+      - name: Upload native debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: disc-player-${{ matrix.abi }}-native-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
