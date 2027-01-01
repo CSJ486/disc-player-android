@@ -1,0 +1,81 @@
+﻿﻿2027-01-01T06:12:27.7219832Z ##[group]Run ./gradlew :app:assembleDebug -PenableNativeBuild=true -PnativeAbis=x86_64
+./gradlew :app:assembleDebug -PenableNativeBuild=true -PnativeAbis=x86_64
+shell: /usr/bin/bash -e {0}
+env:
+  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+  ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/28.2.13676358
+  ENABLE_NATIVE_BUILD: true
+Downloading https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.3.1!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.1/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug
+> Task :app:preBuild UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+
+> Task :app:processDebugGoogleServices
+File google-services.json is missing.
+The Google Services Plugin cannot function without it.
+Searched locations: /home/runner/work/disc-player-android/disc-player-android/app/src/debug/google-services.json, /home/runner/work/disc-player-android/disc-player-android/app/src/debug/google-services.json, /home/runner/work/disc-player-android/disc-player-android/app/src/google-services.json, /home/runner/work/disc-player-android/disc-player-android/app/src/debug/google-services.json, /home/runner/work/disc-player-android/disc-player-android/app/src/Debug/google-services.json, /home/runner/work/disc-player-android/disc-player-android/app/google-services.json
+
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:javaPreCompileDebug
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugAssets
+> Task :app:processDebugNavigationResources
+> Task :app:compressDebugAssets
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:checkDebugDuplicateClasses
+> Task :app:compileDebugNavigationResources
+> Task :app:parseDebugLocalResources
+> Task :app:mergeDebugResources
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:generateDebugRFile
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:configureCMakeDebug[x86_64]
+> Task :app:buildCMakeDebug[x86_64]
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:processDebugResources
+> Task :app:validateSigningDebug FAILED
+> Task :app:stripDebugDebugSymbols
+> Task :app:kspDebugKotlin
+
+FAILURE: Build failed with an exception.
+31 actionable tasks: 31 executed
+
+* What went wrong:
+Execution failed for task ':app:validateSigningDebug'.
+> Keystore file '/home/runner/work/disc-player-android/disc-player-android/debug.keystore' not found for signing config 'debugConfig'.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 12s
+Configuration cache entry stored.
+ERROR: Process completed with exit code

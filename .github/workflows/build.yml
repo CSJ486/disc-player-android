@@ -25,14 +25,24 @@ jobs:
       - name: Run Kotlin unit & Robolectric tests
         run: ./gradlew :app:testDebugUnitTest
 
-      - name: Build Debug APK (Media3 mode)
-        run: ./gradlew :app:assembleDebug
+      - name: Ensure CI debug keystore & Build Debug APK (Media3 mode)
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -noprompt \
+              -keystore debug.keystore \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          ./gradlew :app:assembleDebug
 
       - name: Build Release APK (ephemeral CI keystore verification)
         run: |
           CI_KEYSTORE="${{ runner.temp }}/ci-upload-key.jks"
           rm -f "$CI_KEYSTORE"
-          keytool -genkeypair -v \
+          keytool -genkeypair -noprompt \
             -keystore "$CI_KEYSTORE" \
             -storepass android \
             -keypass android \
@@ -81,11 +91,21 @@ jobs:
           chmod +x native/scripts/build_native_deps.sh
           ./native/scripts/build_native_deps.sh "${{ matrix.abi }}"
 
-      - name: Build APK with JNI native bridge enabled
+      - name: Ensure CI debug keystore & Build APK with JNI native bridge enabled
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/28.2.13676358
           ENABLE_NATIVE_BUILD: "true"
-        run: ./gradlew :app:assembleDebug -PenableNativeBuild=true -PnativeAbis=${{ matrix.abi }}
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -noprompt \
+              -keystore debug.keystore \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          ./gradlew :app:assembleDebug -PenableNativeBuild=true -PnativeAbis=${{ matrix.abi }}
 
       - name: Verify packaged native .so libraries
         run: |

@@ -25,14 +25,24 @@ jobs:
       - name: Run unit & Robolectric tests
         run: ./gradlew :app:testDebugUnitTest
 
-      - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug
+      - name: Ensure CI debug keystore & Build Debug APK
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -noprompt \
+              -keystore debug.keystore \
+              -storepass android \
+              -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          ./gradlew :app:assembleDebug
 
       - name: Build Release APK (ephemeral CI keystore check)
         run: |
           CI_KEYSTORE="${{ runner.temp }}/ci-upload-key.jks"
           rm -f "$CI_KEYSTORE"
-          keytool -genkeypair -v \
+          keytool -genkeypair -noprompt \
             -keystore "$CI_KEYSTORE" \
             -storepass android \
             -keypass android \
