@@ -26,8 +26,14 @@ android {
     buildConfigField("boolean", "NATIVE_BUILD_ENABLED", enableNativeBuild.toString())
 
     if (enableNativeBuild) {
+      val nativeAbis = (project.findProperty("nativeAbis")?.toString()
+        ?: System.getenv("NATIVE_ABIS")
+        ?: "arm64-v8a,armeabi-v7a,x86_64")
+        .split(",")
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
       ndk {
-        abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        abiFilters += nativeAbis
       }
       externalNativeBuild {
         cmake {
